@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet 1 – Mise en service FTTH Saint-Gilles-sur-Aigneaux</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projet d'intervention FTTH – Nathan Bimier">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="projet-page">
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Mon<span>Portfolio</span></a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="agrial.html">Agrial entreprise</a></li>
+            <li><a href="index.html#section-projets" class="active">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="section">
+    <div class="container project-page">
+        <article>
+
+            <a href="index.html#section-projets" class="back-link">← Retour aux projets</a>
+
+            <h1 class="section-title">Projet 1 – Mise en service FTTH du magasin de Saint-Gilles-sur-Aigneaux</h1>
+            <p class="project-subtitle">
+                Intervention réalisée le 28 novembre 2025 avec pour objectif de moderniser l’infrastructure réseau
+                du magasin en migrant l’accès Internet de l’ADSL vers une connexion FTTH.
+            </p>
+
+            <!-- Découpe en blocs -->
+            <div class="project-content">
+
+                <h2>1. Contexte de l’intervention</h2>
+                <p>
+                    Le magasin de Saint-Gilles-sur-Aigneaux disposait d’une architecture vieillissante reposant sur
+                    une connexion ADSL limitée et deux réseaux totalement distincts :
+                </p>
+
+                <ul>
+                    <li><strong>Un réseau DATA</strong> géré par un cluster de routeurs et deux switchs en cascade.</li>
+                    <li><strong>Un réseau Wi-Fi séparé</strong> avec un routeur dédié et deux switchs supplémentaires.</li>
+                </ul>
+
+                <p>
+                    L’objectif de l’intervention était d’unifier ces deux réseaux sur une infrastructure unique,
+                    plus performante et plus simple à maintenir, tout en mettant en service une connexion FTTH
+                    offrant un débit largement supérieur.
+                </p>
+
+                <div class="agrial-focus-box">
+                    <p><strong>Note :</strong> Avant l’intervention, le magasin subissait régulièrement des lenteurs,
+                    notamment lors des inventaires, des mises à jour des caisses et des transferts de données vers les serveurs centraux.</p>
+                </div>
+
+
+                <h2>2. Travaux réalisés</h2>
+                <p>Les opérations se sont déroulées entre 12h25 et 13h10 afin de limiter l’impact sur l’activité du magasin.</p>
+
+                <h3>2.1. Raccordement du réseau Wi-Fi au switch principal</h3>
+                <p>
+                    Le réseau auparavant isolé pour le Wi-Fi a été reconnecté directement au switch principal
+                    <strong>50-SAINT-GILLES_MAG-SW01</strong>.  
+                    Cela permet désormais une gestion centralisée de l’ensemble du site.
+                </p>
+
+                <h3>2.2. Mise en service de la fibre FTTH</h3>
+                <p>
+                    Une fois l’ONT opérationnel et le routeur configuré, la bascule du trafic a été effectuée.
+                    Un test immédiat a montré une hausse considérable du débit, passant de quelques Mb/s en ADSL
+                    à une connexion fibre stable et performante.
+                </p>
+
+                <h3>2.3. Nettoyage de l’architecture réseau</h3>
+                <p>
+                    La suppression de l’ancien réseau en cascade, ainsi que le remplacement des liaisons obsolètes,
+                    a permis de simplifier la topologie et d’améliorer la lisibilité du schéma réseau du site.
+                </p>
+
+
+                <h2>3. Incidents rencontrés et résolution</h2>
+                <p>Bien que l’intervention se soit globalement déroulée correctement, quelques points techniques ont dû être traités :</p>
+
+                <ul>
+                    <li>
+                        <strong>Incohérence de VLAN détectée :</strong>  
+                        Un port du switch Wi-Fi était configuré sur un VLAN obsolète (VLAN 210).  
+                        La reconfiguration a permis de restaurer une communication correcte avec les bornes.
+                    </li>
+                    <li>
+                        <strong>Ancienne route statique encore active :</strong>  
+                        Le routeur DATA conservait une route pointant vers la passerelle ADSL.
+                        Un nettoyage de la table de routage a été réalisé.
+                    </li>
+                    <li>
+                        <strong>Latence élevée lors du premier test :</strong>  
+                        Une fois la fibre activée, un pic de latence a été constaté.  
+                        Après vérification, il s’agissait d’un flux prioritaire encore redirigé via l’ADSL en secours.
+                        Correction effectuée en ajustant les priorités et en forçant la bascule WAN.
+                    </li>
+                </ul>
+
+
+                <h2>4. Tests et validation</h2>
+                <h3>4.1. Tests de connectivité</h3>
+                <ul>
+                    <li>Ping vers les serveurs du groupe</li>
+                    <li>Tests de navigation et d’applications métier</li>
+                    <li>Validation du fonctionnement Wi-Fi</li>
+                </ul>
+
+                <h3>4.2. Tests de bascule</h3>
+                <p>
+                    En cas de panne du routeur principal, le magasin dispose d’un accès de secours
+                    fonctionnel mais à faible débit. Les tests de failover ont été réalisés avec succès.
+                </p>
+
+
+                <h2>5. Résultats et bénéfices</h2>
+                <p>Suite à cette intervention, les améliorations sont significatives :</p>
+
+                <ul>
+                    <li><strong>Débit multiplié par plus de 10</strong> par rapport à l’ADSL.</li>
+                    <li><strong>Simplification majeure</strong> de l’architecture réseau (un seul réseau unifié).</li>
+                    <li><strong>Meilleure supervision</strong> depuis les outils centraux de la DIRGA.</li>
+                    <li><strong>Réduction des risques</strong> liés aux cascades de switchs et aux réseaux isolés.</li>
+                </ul>
+
+                <p>
+                    Le magasin a immédiatement constaté une meilleure fluidité, notamment sur les postes caisse,
+                    la synchronisation des systèmes et les accès cloud internes.
+                </p>
+
+
+                <h2>6. Ce que j’ai appris</h2>
+                <p>Cette intervention m’a permis d’approfondir plusieurs aspects techniques :</p>
+
+                <ul>
+                    <li>Comprendre et manipuler une architecture réseau multi-réseaux avant migration.</li>
+                    <li>Identifier rapidement les incohérences de VLAN sur un site existant.</li>
+                    <li>Réaliser une bascule ADSL → FTTH en assurant la continuité de service.</li>
+                    <li>Gérer la supervision et la validation post-migration en conditions réelles.</li>
+                    <li>Communiquer efficacement avec le magasin et coordonner les tests utilisateurs.</li>
+                </ul>
+
+                <p>
+                    Cette intervention m’a aidé à mieux maîtriser la logique de segmentation,
+                    la gestion du WAN et les enjeux de disponibilité pour un site de production.
+                </p>
+
+            </div>
+
+        </article>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <p>© <span id="year"></span> Nathan Bimier – Tous droits réservés.</p>
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

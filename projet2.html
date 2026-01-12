@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet 2 – Migration réseau du magasin de Campbon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Migration réseau du magasin de Campbon vers une architecture autonome sur Starlink">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Mon<span>Portfolio</span></a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="agrial.html">Agrial entreprise</a></li>
+            <li><a href="index.html#section-projets" class="active">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="section">
+    <div class="container project-page">
+        <article>
+
+            <a href="index.html#section-projets" class="back-link">← Retour aux projets</a>
+
+            <h1 class="section-title">Projet 2 – Migration réseau complète du magasin de Campbon</h1>
+            <p class="project-subtitle">
+                Migration de l’architecture réseau du magasin de Campbon afin de le rendre totalement autonome
+                vis-à-vis de la Maison de Région, en mettant en place un accès Starlink dédié.
+            </p>
+
+            <div class="project-content">
+
+                <h2>1. Contexte de l’intervention</h2>
+                <p>
+                    Le mercredi 5 novembre 2025 a eu lieu la migration réseau complète du magasin de Campbon.
+                    L’équipe d’intervention était composée de Valentine Osmont et moi-même pour la supervision
+                    et la configuration à distance, tandis que Frank Blanquet était présent physiquement sur site
+                    pour réaliser les manipulations matérielles.
+                </p>
+                <p>
+                    Avant cette migration, la <strong>Maison de Région (MDR)</strong> et le magasin partageaient
+                    le même réseau, alimenté par une liaison fibre optique unique. Le déménagement à venir de la
+                    Maison de Région imposait de rendre le magasin totalement indépendant pour garantir la
+                    continuité de son activité.
+                </p>
+
+                <ul>
+                    <li><strong>Avant :</strong> un seul réseau fibre, MDR et magasin reliés entre eux via deux switchs.</li>
+                    <li><strong>Après :</strong> un magasin autonome raccordé à Internet via un routeur Starlink dédié.</li>
+                </ul>
+
+                <h2>2. Objectifs du projet</h2>
+                <ul>
+                    <li>Séparer complètement les réseaux de la Maison de Région et du magasin.</li>
+                    <li>Mettre en place une nouvelle architecture réseau autonome pour le magasin.</li>
+                    <li>Remplacer la liaison dépendante de la MDR par un accès Internet Starlink dédié.</li>
+                    <li>Garantir le fonctionnement normal du magasin après le déménagement de la MDR.</li>
+                    <li>Assurer une qualité de service correcte pour les usages métiers du site.</li>
+                </ul>
+
+                <h2>3. Ancienne et nouvelle architecture</h2>
+
+                <h3>3.1. Ancienne architecture</h3>
+                <p>
+                    L’ancienne architecture reposait sur une fibre commune à la MDR et au magasin. Les deux
+                    entités étaient reliées en couche 2 via deux switchs (un côté Maison de Région, un côté magasin),
+                    ce qui impliquait :
+                </p>
+                <ul>
+                    <li>Une forte dépendance du magasin vis-à-vis de la MDR.</li>
+                    <li>Un risque de coupure globale en cas de problème côté MDR.</li>
+                    <li>Un adressage et un routage partagés, peu flexibles pour l’évolution.</li>
+                </ul>
+
+                <h3>3.2. Nouvelle architecture</h3>
+                <p>
+                    La nouvelle architecture fait du magasin une entité réseau autonome :
+                </p>
+                <ul>
+                    <li>Un <strong>routeur Starlink</strong> dédié assure désormais la connectivité Internet.</li>
+                    <li>Ce routeur est relié à <strong>trois switchs en cascade</strong>, desservant l’ensemble du magasin.</li>
+                    <li>Le lien fibre vers la MDR a été physiquement désactivé et retiré de la configuration.</li>
+                </ul>
+                <p>
+                    Le magasin dispose maintenant de son propre accès WAN, indépendant de la MDR, ce qui
+                    sécurise son activité lors et après le déménagement.
+                </p>
+
+                <h2>4. Déroulement de la migration</h2>
+                <ul>
+                    <li><strong>Début de l’intervention :</strong> 11h30</li>
+                    <li><strong>Fin de l’intervention :</strong> 14h00</li>
+                </ul>
+
+                <p>
+                    Depuis le centre de supervision, nous avons accompagné et guidé les opérations réalisées sur site :
+                </p>
+
+                <ul>
+                    <li>Préparation de la configuration LAN pour le nouveau plan d’adressage magasin.</li>
+                    <li>Planification de la coupure côté MDR et bascule vers le routeur Starlink.</li>
+                    <li>Rebrassage des liens entre le routeur Starlink et les trois switchs.</li>
+                    <li>Vérification de la bonne propagation des VLANs nécessaires au fonctionnement des services.</li>
+                    <li>Tests de connectivité, d’accès aux applicatifs métier et d’impression réseau.</li>
+                </ul>
+
+                <h2>5. Problèmes rencontrés et résolution</h2>
+                <p>
+                    Même si la migration s’est bien déroulée globalement, quelques points techniques ont dû être gérés :
+                </p>
+                <ul>
+                    <li>
+                        <strong>DNS non mis à jour sur certains postes :</strong>  
+                        Quelques machines utilisaient encore les DNS de la Maison de Région.  
+                        Une mise à jour des paramètres réseau (DHCP et configuration statique) a permis de corriger
+                        les résolutions de noms.
+                    </li>
+                    <li>
+                        <strong>Route résiduelle vers l’ancien réseau :</strong>  
+                        Une route statique pointant vers la MDR était toujours présente sur un équipement intermédiaire.
+                        Sa suppression a permis d’éviter des chemins de routage incohérents.
+                    </li>
+                    <li>
+                        <strong>Impact temporaire sur l’impression réseau :</strong>  
+                        Une imprimante réseau conservait l’ancienne passerelle.  
+                        Après modification de sa configuration IP et redémarrage, l’impression a été rétablie.
+                    </li>
+                    <li>
+                        <strong>MTU et Starlink :</strong>  
+                        Un léger problème de navigation sur certains sites applicatifs a été constaté au début.
+                        Une adaptation de la MTU sur le routeur Starlink a permis de stabiliser les flux.
+                    </li>
+                </ul>
+
+                <h2>6. Tests et validation</h2>
+                <p>
+                    Une fois la migration effectuée, plusieurs batteries de tests ont été réalisées pour valider
+                    la nouvelle architecture :
+                </p>
+                <h3>6.1. Tests de connectivité</h3>
+                <ul>
+                    <li>Ping vers les serveurs centraux et les applications métier.</li>
+                    <li>Navigation Web sur les postes caisse et administratifs.</li>
+                    <li>Tests d’accès aux outils de back-office et de reporting.</li>
+                </ul>
+
+                <h3>6.2. Vérification de l’autonomie</h3>
+                <p>
+                    Des tests ont été faits en simulant la coupure de la liaison avec la Maison de Région
+                    pour s’assurer que le magasin continuait à fonctionner normalement avec son seul accès Starlink.
+                    Aucun impact n’a été constaté sur les opérations courantes.
+                </p>
+
+                <h2>7. Résultats et bénéfices</h2>
+                <p>À l’issue de l’intervention :</p>
+                <ul>
+                    <li>Le magasin dispose d’un <strong>réseau totalement autonome</strong>.</li>
+                    <li>Le déménagement de la Maison de Région ne provoquera <strong>aucune interruption</strong> côté magasin.</li>
+                    <li>Le débit fourni par Starlink est <strong>correct pour les usages métier</strong> du site.</li>
+                    <li>La nouvelle architecture est plus simple à superviser et à dépanner.</li>
+                </ul>
+                <p>
+                    L’ensemble des services réseau (postes de travail, caisses, imprimantes, applicatifs) est opérationnel
+                    et stable à l’issue de la migration.
+                </p>
+
+                <h2>8. Ce que j’ai appris</h2>
+                <p>
+                    Ce projet m’a permis de travailler sur un cas concret de séparation de réseau et de migration vers
+                    une nouvelle technologie d’accès WAN :
+                </p>
+                <ul>
+                    <li>
+                        Gestion d’une <strong>séparation propre</strong> entre deux environnements (MDR et magasin)
+                        en production.
+                    </li>
+                    <li>
+                        Mise en place d’un <strong>nouvel accès WAN (Starlink)</strong> et adaptation des
+                        configurations réseau (plan d’adressage, passerelles, DNS).
+                    </li>
+                    <li>
+                        Prise en compte des impacts sur les services existants (imprimantes, applications métier,
+                        résolutions DNS).
+                    </li>
+                    <li>
+                        Travail en coordination avec une équipe sur site et supervision à distance de l’intervention.
+                    </li>
+                </ul>
+                <p>
+                    Cette expérience m’a également permis de mieux comprendre les enjeux d’autonomie réseau pour
+                    des sites distants et l’importance de préparer en amont une migration (plan d’adressage,
+                    documentation, procédures de tests).
+                </p>
+
+            </div>
+
+        </article>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <p>© <span id="year"></span> Nathan Bimier – Tous droits réservés.</p>
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

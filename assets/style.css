@@ -1,0 +1,998 @@
+/* --------------------
+   RESET DE BASE
+-------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #111827;
+    background-color: #f3f4f6;
+    line-height: 1.6;
+}
+
+/* --------------------
+   UTILITAIRES
+-------------------- */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+.section-alt {
+    background-color: #e5e7eb;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.section-intro {
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+    color: #4b5563;
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-outline:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Liens */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------
+   HEADER & NAVBAR
+-------------------- */
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #4b5563;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.3rem;
+    width: 0;
+    height: 2px;
+    background-color: #2563eb;
+    transition: width 0.2s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Bouton menu mobile */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background-color: #111827;
+}
+
+/* --------------------
+   HERO
+-------------------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 4rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.hero-role {
+    font-size: 1.1rem;
+    color: #2563eb;
+    margin-bottom: 1rem;
+}
+
+.hero-text {
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    padding: 0.4rem;
+    background: linear-gradient(135deg, #2563eb, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+/* --------------------
+   COMPÉTENCES
+-------------------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.04);
+}
+
+.skill-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    color: #111827;
+}
+
+.skill-card ul {
+    list-style: none;
+    color: #4b5563;
+}
+
+.skill-card li::before {
+    content: "• ";
+    color: #2563eb;
+}
+
+/* --------------------
+   PROJETS
+-------------------- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 1.25rem 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.project-content h3 {
+    font-size: 1.05rem;
+}
+
+.project-tags {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.project-link {
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* --------------------
+   ABOUT
+-------------------- */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr;
+    gap: 3rem;
+}
+
+.about-text p + p {
+    margin-top: 0.75rem;
+}
+
+.about-details h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.about-list {
+    list-style: none;
+    font-size: 0.95rem;
+    color: #4b5563;
+}
+
+.about-list li + li {
+    margin-top: 0.25rem;
+}
+
+.about-list span {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Bars de compétences */
+.skills-bars {
+    margin-top: 0.75rem;
+}
+
+.skill-bar {
+    margin-bottom: 0.75rem;
+}
+
+.skill-bar span {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.bar {
+    width: 100%;
+    height: 6px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #a855f7);
+}
+
+/* Timeline */
+.timeline {
+    list-style: none;
+    margin-top: 0.75rem;
+    border-left: 2px solid #e5e7eb;
+    padding-left: 1rem;
+}
+
+.timeline li {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -0.6rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    background-color: #2563eb;
+    border-radius: 999px;
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.timeline-content h3 {
+    font-size: 0.95rem;
+}
+
+/* --------------------
+   CONTACT
+-------------------- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr;
+    gap: 3rem;
+}
+
+.contact-list {
+    list-style: none;
+    margin-top: 1rem;
+    color: #4b5563;
+}
+
+.contact-list li + li {
+    margin-top: 0.5rem;
+}
+
+.contact-list span {
+    font-weight: 600;
+}
+
+.contact-form-wrapper {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.07);
+}
+
+.contact-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: #374151;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+}
+
+.form-note {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-top: 0.75rem;
+}
+
+/* --------------------
+   PAGES PROJET
+-------------------- */
+.project-page .section-title {
+    margin-bottom: 0.5rem;
+}
+
+.project-subtitle {
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+}
+
+.project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.project-meta h2 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.project-content h2 {
+    font-size: 1.1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-content ul {
+    list-style: disc;
+    margin-left: 1.25rem;
+    color: #4b5563;
+}
+
+.project-gallery {
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.project-gallery img {
+    max-width: 100%;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.10);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* --------------------
+   FOOTER
+-------------------- */
+.site-footer {
+    border-top: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-links a {
+    color: #6b7280;
+}
+
+.footer-links a:hover {
+    color: #2563eb;
+}
+
+/* --------------------
+   RESPONSIVE
+-------------------- */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding-top: 2.5rem;
+    }
+
+    .hero-image {
+        justify-content: flex-start;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .project-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 0.75rem 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .project-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}
+/* ----------------------------------------------------
+   PAGE AGRIAL / DIRGA : STYLE AVANCÉ
+   (uniquement quand <body class="agrial-page">)
+---------------------------------------------------- */
+
+/* Fond légèrement texturé pour la page */
+.agrial-page main {
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.08), transparent 55%);
+}
+
+/* Carte principale qui contient tout l'article */
+.agrial-page .project-page article {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 2.5rem 2.2rem;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+
+/* Décor dégradé dans le coin */
+.agrial-page .project-page article::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.22), transparent 60%);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Bannière titre + sous-titre */
+.agrial-page .section-title {
+    position: relative;
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.25rem;
+}
+
+.agrial-page .section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #a855f7);
+}
+
+.agrial-page .project-subtitle {
+    font-size: 0.98rem;
+    color: #4b5563;
+    max-width: 720px;
+}
+
+/* Meta (Entreprise / Service / Mon rôle) en cartes avec léger effet hover */
+.agrial-page .project-meta {
+    margin-top: 2rem;
+    margin-bottom: 2.4rem;
+    border-radius: 0.9rem;
+    padding: 1.8rem;
+    background: linear-gradient(135deg, #eff6ff, #f9fafb);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agrial-page .project-meta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+}
+
+.agrial-page .project-meta h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    color: #1f2937;
+}
+
+/* Petit “badge” avant les titres de la meta */
+.agrial-page .project-meta h2::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #a855f7);
+}
+
+/* Contenu des cartes meta */
+.agrial-page .project-meta p,
+.agrial-page .project-meta li {
+    font-size: 0.9rem;
+}
+
+/* Organisation des grandes sections (1., 2., 3., 4.) */
+.agrial-page .project-content h2 {
+    position: relative;
+    font-size: 1.35rem;
+    color: #111827;
+    margin-top: 2.2rem;
+    margin-bottom: 0.8rem;
+    padding-left: 1.8rem;
+}
+
+/* Pastille numérotée à gauche des h2 (effet “étapes”) */
+.agrial-page .project-content h2::before {
+    counter-increment: agrial-section;
+    content: counter(agrial-section);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #a855f7);
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.30);
+}
+
+/* Relancer le compteur au début de la page */
+.agrial-page .project-content {
+    counter-reset: agrial-section;
+}
+
+/* Soulignement décoratif sous les h2 */
+.agrial-page .project-content h2::after {
+    content: "";
+    position: absolute;
+    left: 1.8rem;
+    bottom: -0.35rem;
+    width: 70px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #93c5fd, transparent);
+    opacity: 0.9;
+}
+
+/* h3 (sous-titres) plus visibles */
+.agrial-page .project-content h3 {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    color: #1f2937;
+}
+
+/* Paragraphe principal légèrement élargi */
+.agrial-page .project-content p {
+    margin-top: 0.35rem;
+    color: #4b5563;
+}
+
+/* Listes plus travaillées */
+.agrial-page .project-content ul {
+    margin-top: 0.4rem;
+    margin-bottom: 0.9rem;
+    padding-left: 1.4rem;
+}
+
+.agrial-page .project-content ul li {
+    position: relative;
+    margin-bottom: 0.4rem;
+    color: #4b5563;
+}
+
+/* Puce custom (petit bullet dégradé) */
+.agrial-page .project-content ul li::marker {
+    color: #2563eb;
+}
+
+/* Bloc de mise en avant (si tu ajoutes .agrial-focus-box dans le HTML) */
+.agrial-page .agrial-focus-box {
+    background: linear-gradient(135deg, #eff6ff, #f9fafb);
+    border-left: 4px solid #2563eb;
+    padding: 1.4rem 1.6rem;
+    border-radius: 0.6rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.agrial-page .agrial-focus-box p {
+    margin-bottom: 0.35rem;
+    color: #111827;
+}
+
+.agrial-page .agrial-focus-box strong {
+    color: #1d4ed8;
+}
+
+/* Lien de retour */
+.agrial-page .back-link {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-bottom: 1.3rem;
+    transform-origin: left center;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.agrial-page .back-link:hover {
+    transform: translateX(-2px);
+    color: #1d4ed8;
+}
+
+/* Petite animation d’apparition spécifique à cette page */
+@keyframes agrial-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.agrial-page .project-page article,
+.agrial-page .project-meta,
+.agrial-page .project-content h2,
+.agrial-page .project-content p,
+.agrial-page .project-content ul {
+    animation: agrial-fade-up 0.5s ease forwards;
+}
+
+/* Décalage léger pour donner un effet de séquence */
+.agrial-page .project-meta {
+    animation-delay: 0.05s;
+}
+
+.agrial-page .project-content h2:nth-of-type(1) { animation-delay: 0.10s; }
+.agrial-page .project-content h2:nth-of-type(2) { animation-delay: 0.16s; }
+.agrial-page .project-content h2:nth-of-type(3) { animation-delay: 0.22s; }
+.agrial-page .project-content h2:nth-of-type(4) { animation-delay: 0.28s; }
+
+/* Responsive pour cette page */
+@media (max-width: 900px) {
+    .agrial-page .project-page article {
+        padding: 1.8rem 1.4rem;
+        border-radius: 0.85rem;
+    }
+
+    .agrial-page .section-title {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .agrial-page .project-meta {
+        padding: 1.4rem 1.1rem;
+    }
+
+    .agrial-page .project-content h2 {
+        padding-left: 1.6rem;
+    }
+
+    .agrial-page .project-content h2::before {
+        width: 1.2rem;
+        height: 1.2rem;
+        font-size: 0.8rem;
+    }
+}
+.about-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr;
+    gap: 3rem;
+}
+
+.about-text p + p {
+    margin-top: 0.75rem;
+}
+
+.about-details h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.about-list {
+    list-style: none;
+    font-size: 0.95rem;
+    color: #4b5563;
+}
+
+.about-list li + li {
+    margin-top: 0.25rem;
+}
+
+.about-list span {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Bars de compétences */
+.skills-bars {
+    margin-top: 0.75rem;
+}
+
+.skill-bar {
+    margin-bottom: 0.75rem;
+}
+
+.skill-bar span {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.bar {
+    width: 100%;
+    height: 6px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #a855f7);
+}
+
+/* Timeline */
+.timeline {
+    list-style: none;
+    margin-top: 0.75rem;
+    border-left: 2px solid #e5e7eb;
+    padding-left: 1rem;
+}
+
+.timeline li {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -0.6rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    background-color: #2563eb;
+    border-radius: 999px;
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.timeline-content h3 {
+    font-size: 0.95rem;
+}

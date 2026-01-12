@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet 3 – Configuration des Firewalls Fortinet pour la coupure d'usines</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configuration et préparation des Firewalls Fortinet pour une coupure d'usines – Nathan Bimier">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="projet-page">
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Mon<span>Portfolio</span></a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="agrial.html">Agrial entreprise</a></li>
+            <li><a href="index.html#section-projets" class="active">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="section">
+    <div class="container project-page">
+        <article>
+
+            <a href="index.html#section-projets" class="back-link">← Retour aux projets</a>
+
+            <h1 class="section-title">Projet 3 – Configuration des Firewalls Fortinet pour la coupure d'usines</h1>
+            <p class="project-subtitle">
+                Actuellement en cours, ce projet vise à configurer des Firewalls Fortinet pour assurer une coupure rapide et sécurisée des usines en cas d'incident réseau. Bien que le déploiement final ne soit pas encore effectué, une dizaine de clusters ont déjà été configurés pour une mise en service future.
+            </p>
+
+            <div class="project-content">
+
+                <h2>1. Contexte de l’intervention</h2>
+                <p>
+                    Ce projet est en cours de développement, et l'objectif est de configurer des Firewalls Fortinet pour permettre une coupure d'urgence sécurisée des usines. L'idée est de protéger chaque usine avec un cluster de Firewalls dédié, de façon à pouvoir les couper du réseau principal en cas d'incident majeur. 
+                    Au moment où je rédige cette description, les Firewalls n'ont pas encore été déployés sur site, mais les clusters sont déjà configurés en vue de leur installation prochaine.
+                </p>
+
+                <p>
+                    Avant l'intervention, les usines étaient reliées à un réseau central sans système de coupure en cas de panne. Ce projet a pour but de garantir que chaque site puisse se couper de manière autonome pour éviter toute interruption de service majeure.
+                </p>
+
+                <ul>
+                    <li><strong>Avant :</strong> Pas de système de coupure en cas de défaillance du réseau central.</li>
+                    <li><strong>Après :</strong> Des clusters Fortinet configurés, prêts à être déployés pour assurer une coupure rapide et sécurisée des sites en cas de panne.</li>
+                </ul>
+
+                <h2>2. Travaux réalisés</h2>
+                <p>Le projet est encore en phase préparatoire, mais une partie importante des travaux a été effectuée : la configuration des clusters Fortinet pour chaque site.</p>
+
+                <h3>2.1. Création des clusters Fortinet</h3>
+                <p>
+                    J’ai configuré une dizaine de clusters de Firewalls Fortinet pour chaque usine, de manière à garantir une haute disponibilité et une protection renforcée. Chaque cluster est configuré en mode Active-Active, ce qui permet d’assurer une redondance maximale et une gestion efficace du trafic réseau.
+                </p>
+                <p>
+                    La configuration de ces clusters a été relativement simple, surtout en suivant les bonnes pratiques. Le plus gros défi a été de garantir une synchronisation parfaite entre les équipements pour éviter tout risque de coupure imprévue lors de la mise en service.
+                </p>
+
+                <h3>2.2. Préparation des règles de coupure automatique</h3>
+                <p>
+                    J’ai commencé à préparer les règles de coupure automatique pour chaque site. Ces règles seront intégrées dans le FortiManager, et elles permettront à chaque usine de se couper du réseau principal en cas de panne détectée. Les règles sont encore en phase de test et d’ajustement, mais elles devraient permettre une coupure quasi-instantanée des usines en cas de défaillance du réseau central.
+                </p>
+                <p>
+                    Bien que le déploiement effectif des règles soit prévu pour la phase suivante, la préparation de la configuration a été relativement fluide. Le plus grand défi a été de s'assurer que les règles sont adaptées à chaque usine, étant donné la diversité des équipements et des réseaux dans chaque site.
+                </p>
+
+                <h3>2.3. Tests de préparation et validation</h3>
+                <p>
+                    Des tests préliminaires ont été effectués pour valider la configuration des clusters et des règles de sécurité. Les tests ont montré que la communication entre les clusters était stable et que les Firewalls étaient prêts à fonctionner une fois déployés. Cependant, les tests de coupure proprement dits seront effectués une fois les équipements déployés sur site.
+                </p>
+
+                <h2>3. Incidents rencontrés et résolution</h2>
+                <p>
+                    Comme tout projet en préparation, il y a eu quelques défis techniques à surmonter, mais rien de très complexe. Voici quelques incidents qui ont eu lieu pendant la configuration :
+                </p>
+                <ul>
+                    <li>
+                        <strong>Problème de synchronisation :</strong>  
+                        Un problème de synchronisation est survenu lors de la mise en réseau des clusters. Après avoir vérifié les interfaces réseau et les paramètres de synchronisation, tout est rentré dans l'ordre. Ce n'était pas compliqué, mais cela m'a permis de mieux comprendre comment gérer des équipements en cluster.
+                    </li>
+                    <li>
+                        <strong>VLAN mal configurés :</strong>  
+                        Un VLAN incorrect était configuré sur un des clusters, ce qui a empêché la communication entre certains équipements. Cette erreur a été facilement corrigée après un audit détaillé de la configuration.
+                    </li>
+                    <li>
+                        <strong>Délais de mise à jour des règles :</strong>  
+                        Les règles de coupure automatique prenaient un peu plus de temps à se propager que prévu. Ce problème a été résolu en ajustant les délais de propagation et en optimisant les règles dans FortiManager.
+                    </li>
+                </ul>
+
+                <h2>4. Tests et validation</h2>
+                <h3>4.1. Tests de connectivité</h3>
+                <ul>
+                    <li>Tests de ping entre les sites pour vérifier la stabilité des connexions réseau.</li>
+                    <li>Validation de la connectivité interne au sein de chaque usine avant la mise en production.</li>
+                    <li>Tests des règles de sécurité pour s'assurer qu'aucune communication non autorisée n'est possible entre les sites.</li>
+                </ul>
+
+                <h3>4.2. Tests de bascule</h3>
+                <p>
+                    Les tests de bascule sont en préparation pour la phase suivante du projet. Dès que les Firewalls seront déployés, je prévois de tester la coupure et la restauration du trafic pour chaque site. Ce sera l'étape clé pour vérifier la performance du système de coupure.
+                </p>
+
+                <h2>5. Résultats attendus et bénéfices</h2>
+                <p>Voici les résultats attendus une fois le projet terminé :</p>
+
+                <ul>
+                    <li><strong>Coupure sécurisée</strong> des sites en cas de panne réseau, garantissant l’indépendance de chaque usine.</li>
+                    <li><strong>Haute disponibilité</strong> grâce aux clusters Fortinet configurés en mode Active-Active.</li>
+                    <li><strong>Amélioration de la sécurité</strong> avec des règles de filtrage spécifiques à chaque site et des bascules automatiques.</li>
+                    <li><strong>Réduction des risques</strong> en cas de défaillance réseau grâce à l'automatisation des coupures.</li>
+                </ul>
+
+                <p>
+                    Une fois les Firewalls déployés, le système permettra de garantir la sécurité des sites et d'éviter toute interruption de service majeure.
+                </p>
+
+                <h2>6. Ce que j’ai appris</h2>
+                <p>
+                    Même si le projet n’est pas encore terminé, j’ai déjà beaucoup appris, notamment sur la gestion des clusters de Firewalls Fortinet et la configuration des règles de sécurité. C’était un défi intéressant, et bien que ce ne soit pas le projet le plus difficile que j’aie réalisé, il m’a permis de renforcer mes compétences en sécurité réseau et en gestion de bascules réseau.
+                </p>
+
+                <p>
+                    L’expérience m’a également montré à quel point la préparation et la configuration minutieuse de chaque composant d’un projet peuvent en assurer le succès. Je suis désormais plus à l’aise avec les équipements de sécurité avancés et la mise en place de systèmes de protection réseau complexes.
+                </p>
+
+            </div>
+
+        </article>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <p>© <span id="year"></span> Nathan Bimier – Tous droits réservés.</p>
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
